@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coffee-50: #faf6f1;
+  --color-coffee-100: #f0e6d6;
+  --color-coffee-200: #e0ccab;
+  --color-coffee-300: #ceac7a;
+  --color-coffee-400: #c08e53;
+  --color-coffee-500: #b47a3e;
+  --color-coffee-600: #9c6233;
+  --color-coffee-700: #6f4e37;
+  --color-coffee-800: #5c422f;
+  --color-coffee-900: #4d3828;
+  --color-coffee-950: #2d1f0e;
+
+  --color-latte: #c8a97e;
+  --color-cream: #f5deb3;
+  --color-espresso: #1a1008;
+  --color-roast: #2d1f0e;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-coffee-400);
+  border-radius: 3px;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1e1e1e 25%, #2a2a2a 50%, #1e1e1e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #2d2d2d 25%, #3a3a3a 50%, #2d2d2d 75%);
+  background-size: 200% 100%;
+}
